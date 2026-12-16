@@ -44,3 +44,8 @@ next-env.d.ts
 # graphify (generated, rebuild with `graphify update .`)
 graphify-out/
 .claude/*.graphify-bak
+
+# Personal finance exports: never commit real data
+*.xlsx
+*.xls
+*.csv

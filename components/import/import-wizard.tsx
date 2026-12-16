@@ -181,6 +181,7 @@ export function ImportWizard() {
             <div className="min-w-0 flex-1">
               <p className="truncate font-bold">{loaded.file.name}</p>
               <p className="text-small text-muted-foreground">
+                {table.sheet && `Sheet “${table.sheet}” · `}
                 {formatCount(table.data.length)} rows · {formatBytes(loaded.file.size)} ·{" "}
                 {table.headers.length} columns found
               </p>

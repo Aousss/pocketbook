@@ -63,7 +63,7 @@ describe("parseType", () => {
 describe("autoMatchColumns", () => {
   it("matches the design's tracker export", () => {
     const m = autoMatchColumns(["date", "note", "amount", "category", "type", "wallet"]);
-    expect(m).toEqual({ date: 0, description: 1, amount: 2, category: 3, type: 4, account: 5 });
+    expect(m).toEqual({ date: 0, description: 1, amount: 2, category: 3, type: 4, account: 5, id: null, subcategory: null });
     expect(missingRequired(m)).toEqual([]);
   });
 
@@ -82,8 +82,44 @@ describe("autoMatchColumns", () => {
   });
 });
 
+// Same columns as the user's tracker app export ("Records" sheet), with made-up rows.
+const budgetHeaders = [
+  "Ledger", "Category", "Subcategory", "Currency", "Price", "Account", "Recorder", "Date", "Time", "Tag",
+  "Note", "Transaction", "source_uid", "record_type", "transfer_type", "category_name", "note", "original_amount",
+];
+const budgetRow = (over: Partial<Record<string, string>>) =>
+  budgetHeaders.map((h) => over[h] ?? "");
+
+describe("tracker app export format", () => {
+  it("matches its columns", () => {
+    expect(autoMatchColumns(budgetHeaders)).toEqual({
+      date: 7, description: 10, amount: 4, category: 1, type: 11, account: 5, id: 12, subcategory: 2,
+    });
+  });
+
+  it("maps rows, falling back to subcategory then category for empty notes", () => {
+    const mapping = autoMatchColumns(budgetHeaders);
+    const { rows, skipped } = mapRows(
+      [
+        budgetRow({ Date: "2026-11-30", Price: "11.12", Category: "Food & Drink", Subcategory: "Dinner", Note: "Nasi goreng ", Transaction: "Expense", Account: "Shopee Pay", source_uid: "111___defaultOwner__" }),
+        budgetRow({ Date: "2026-11-30", Price: "4", Category: "Food & Drink", Subcategory: "Lunch", Transaction: "Expense", source_uid: "222___defaultOwner__" }),
+        budgetRow({ Date: "2026-11-25", Price: "1,999", Category: "Salary", Transaction: "Income", source_uid: "333___defaultOwner__" }),
+      ],
+      mapping,
+    );
+    expect(skipped).toEqual([]);
+    expect(rows.map((r) => [r.description, r.amountSen, r.type, r.account])).toEqual([
+      ["Nasi goreng", -1112, "expense", "Shopee Pay"],
+      ["Lunch", -400, "expense", null],
+      ["Salary", 199900, "income", null],
+    ]);
+    expect(rows.map(rowKey)).toEqual(["id|111___defaultOwner__", "id|222___defaultOwner__", "id|333___defaultOwner__"]);
+    for (const row of rows) expect(importRowSchema.safeParse(row).success).toBe(true);
+  });
+});
+
 describe("mapRows", () => {
-  const mapping = { date: 0, description: 1, amount: 2, category: 3, type: 4, account: 5 };
+  const mapping = { date: 0, description: 1, amount: 2, category: 3, type: 4, account: 5, id: null };
 
   it("signs amounts from the type column, and from the amount when no type", () => {
     const { rows } = mapRows(

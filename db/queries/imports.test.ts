@@ -14,7 +14,7 @@ describe.skipIf(!hasDb)("saveImportBatch", async () => {
   const { mapRows, rowKey } = await import("@/lib/import/rows");
 
   const userId = `test-${randomUUID()}`;
-  const mapping = { date: 0, description: 1, amount: 2, category: 3, type: 4, account: 5 };
+  const mapping = { date: 0, description: 1, amount: 2, category: 3, type: 4, account: 5, id: null };
   const file = [
     ["15/12/2026", "Grocer's Market", "186.40", "Food & dining", "Expense", "Maybank Debit"],
     ["14/12/2026", "Salary", "6800", "Income", "Income", "Maybank Savings"],
