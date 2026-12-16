@@ -49,3 +49,4 @@ graphify-out/
 *.xlsx
 *.xls
 *.csv
+!public/sample-transactions.csv

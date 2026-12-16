@@ -16,6 +16,10 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-info: var(--info);
+  --color-chart-income: var(--chart-income);
+  --color-chart-expense: var(--chart-expense);
+  --color-chart-bar: var(--chart-bar);
+  --color-chart-bar-current: var(--chart-bar-current);
   /* Text styles from the design (size / line height) */
   --text-display: 35px;
   --text-display--line-height: 42px;
@@ -104,6 +108,12 @@
   --chart-3: var(--primary);
   --chart-4: var(--brand-accent);
   --chart-5: var(--info);
+  /* Chart marks, checked with the dataviz palette validator (colour-blind safe pair):
+     income and expense differ in lightness, not only hue. */
+  --chart-income: #166534;
+  --chart-expense: #fb7185;
+  --chart-bar: #a9b4ff;
+  --chart-bar-current: #514de2;
   --radius: 0.5rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #25292f;
@@ -137,6 +147,10 @@
   --warning: #ffc075;
   --destructive: #ff6574;
   --info: #79acff;
+  --chart-income: #16a34a;
+  --chart-expense: #be123c;
+  --chart-bar: #696cff;
+  --chart-bar-current: #c9d1ff;
   --border: #4c535c;
   --input: #4c535c;
   --ring: #8792ff;
