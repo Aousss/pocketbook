@@ -1,26 +1,163 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-heading: var(--font-inter);
+  --color-surface: var(--surface);
+  --color-primary-hover: var(--primary-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  /* Text styles from the design (size / line height) */
+  --text-display: 35px;
+  --text-display--line-height: 42px;
+  --text-h1: 29px;
+  --text-h1--line-height: 34px;
+  --text-h2: 24px;
+  --text-h2--line-height: 28px;
+  --text-h3: 20px;
+  --text-h3--line-height: 24px;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 26px;
+  --text-body: 14px;
+  --text-body--line-height: 22px;
+  --text-small: 12px;
+  --text-small--line-height: 18px;
+  /* Shadow/S, M, L from the design */
+  --shadow-s: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-m: 0 4px 10px -2px rgb(15 23 42 / 0.08);
+  --shadow-l: 0 12px 28px -6px rgb(15 23 42 / 0.11);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Values from "UI Details.figcraft" Theme variables (Light / Dark). */
+:root {
+  --background: #ffffff;
+  --foreground: #25292f;
+  --surface: #f4f5f7;
+  --card: #ffffff;
+  --card-foreground: #25292f;
+  --popover: #ffffff;
+  --popover-foreground: #25292f;
+  --primary: #514de2;
+  --primary-hover: #3f39ba;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f5f7;
+  --secondary-foreground: #25292f;
+  --muted: #f4f5f7;
+  --muted-foreground: #626a74;
+  --accent: #f4f5f7; /* shadcn hover background, not the brand accent */
+  --accent-foreground: #25292f;
+  --brand-accent: #007a6d;
+  --success: #16a34a; /* income */
+  --warning: #f59e0b;
+  --destructive: #e11d48; /* expense */
+  --info: #3b82f6;
+  --border: #d0d5db;
+  --input: #d0d5db;
+  --ring: #696cff;
+  --chart-1: var(--success);
+  --chart-2: var(--destructive);
+  --chart-3: var(--primary);
+  --chart-4: var(--brand-accent);
+  --chart-5: var(--info);
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #25292f;
+  --sidebar-primary: #514de2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f5f7;
+  --sidebar-accent-foreground: #25292f;
+  --sidebar-border: #d0d5db;
+  --sidebar-ring: #696cff;
+}
+
+.dark {
+  --background: #25292f;
+  --foreground: #f4f5f7;
+  --surface: #383e45;
+  --card: #4c535c; /* Surface raised */
+  --card-foreground: #f4f5f7;
+  --popover: #4c535c;
+  --popover-foreground: #f4f5f7;
+  --primary: #a9b4ff;
+  --primary-hover: #c9d1ff;
+  --primary-foreground: #25292f;
+  --secondary: #383e45;
+  --secondary-foreground: #f4f5f7;
+  --muted: #383e45;
+  --muted-foreground: #d0d5db;
+  --accent: #4c535c;
+  --accent-foreground: #f4f5f7;
+  --brand-accent: #31b5a4;
+  --success: #4dca6f;
+  --warning: #ffc075;
+  --destructive: #ff6574;
+  --info: #79acff;
+  --border: #4c535c;
+  --input: #4c535c;
+  --ring: #8792ff;
+  --sidebar: #25292f;
+  --sidebar-foreground: #f4f5f7;
+  --sidebar-primary: #a9b4ff;
+  --sidebar-primary-foreground: #25292f;
+  --sidebar-accent: #383e45;
+  --sidebar-accent-foreground: #f4f5f7;
+  --sidebar-border: #4c535c;
+  --sidebar-ring: #8792ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-body text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
