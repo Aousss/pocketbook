@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Percent, TrendingDown, TrendingUp, Upload, Wallet } from "lucide-react";
+import { AlertTriangle, ArrowDownRight, ArrowUpRight, Percent, TrendingDown, TrendingUp, Upload, Wallet } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { CategoryChip } from "@/components/category-chip";
 import { ColumnChart } from "@/components/dashboard/column-chart";
 import { requireUser } from "@/lib/session";
+import { categoryOverview } from "@/db/queries/categories";
 import {
   cashFlow,
   dataExtent,
@@ -74,14 +75,17 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Record<string
   const weeks = lastWeeks(anchor, 12);
   const monthEnd = periodRanges("month", anchor).current.end;
 
-  const [now, before, monthly, weekly, categories, recent] = await Promise.all([
+  const [now, before, monthly, weekly, categories, recent, overview] = await Promise.all([
     totals(user.id, current),
     totals(user.id, previous),
     cashFlow(user.id, "month", { start: months[0], end: monthEnd }),
     cashFlow(user.id, "week", { start: weeks[0], end: addDays(weeks.at(-1)!, 6) }),
     spendingByCategory(user.id, current),
     recentTransactions(user.id),
+    categoryOverview(user.id),
   ]);
+  // Budgets the user asked to be warned about, at or past 90% in the latest month.
+  const warnings = overview.rows.filter((r) => r.alertAt90 && r.status?.nearLimit);
 
   const compare = { week: "vs last week", month: "vs last month", quarter: "vs last quarter" }[period];
   const net = now.income - now.expenses;
@@ -147,6 +151,27 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Record<string
           </>
         }
       />
+
+      {warnings.length > 0 && (
+        <section role="status" className="flex items-start gap-3 rounded-xl border border-warning bg-card p-4 shadow-s">
+          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-warning" strokeWidth={2} aria-hidden />
+          <div>
+            <p className="font-bold">Budget warning · {monthYear.format(utc(months.at(-1)!))}</p>
+            <ul>
+              {warnings.map((w) => (
+                <li key={w.id}>
+                  <Link href={`/categories?edit=${w.id}`} className="underline focus-visible:outline-2 focus-visible:outline-ring">
+                    {w.name}
+                  </Link>{" "}
+                  {w.status!.over
+                    ? `is over budget: ${formatSen(-w.status!.leftSen)} over ${formatSen(w.status!.limitSen)}`
+                    : `has used ${Math.round(w.status!.percent)}% of ${formatSen(w.status!.limitSen)}`}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section aria-label="Key figures" className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((k) => (
