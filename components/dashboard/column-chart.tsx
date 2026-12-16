@@ -57,6 +57,7 @@ export function ColumnChart({
             <div
               key={g.label + i}
               tabIndex={0}
+              role="img"
               aria-label={describe(g)}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}

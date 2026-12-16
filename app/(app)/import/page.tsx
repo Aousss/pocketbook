@@ -13,9 +13,9 @@ export default function ImportPage() {
         title="Import data"
         subtitle="Bring in transactions exported from your tracking app"
       />
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <ImportWizard />
-        <aside className="flex flex-col gap-4 rounded-xl border bg-card p-6 shadow-s">
+        <aside aria-label="Import history" className="flex flex-col gap-4 rounded-xl border bg-card p-6 shadow-s">
           <h2 className="text-h3 font-bold">Import history</h2>
           <Suspense fallback={<ImportHistorySkeleton />}>
             <ImportHistory />

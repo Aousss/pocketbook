@@ -96,9 +96,9 @@
   --accent: #f4f5f7; /* shadcn hover background, not the brand accent */
   --accent-foreground: #25292f;
   --brand-accent: #007a6d;
-  --success: #16a34a; /* income */
+  --success: #15803d; /* income; 5:1 on white */
   --warning: #f59e0b;
-  --destructive: #e11d48; /* expense */
+  --destructive: #be123c; /* expense; 6.3:1 on white */
   --info: #3b82f6;
   --border: #d0d5db;
   --input: #d0d5db;
@@ -133,8 +133,8 @@
   --card-foreground: #f4f5f7;
   --popover: #4c535c;
   --popover-foreground: #f4f5f7;
-  --primary: #a9b4ff;
-  --primary-hover: #c9d1ff;
+  --primary: #c9d1ff; /* 5.2:1 on the dark card, for links */
+  --primary-hover: #dde3ff;
   --primary-foreground: #25292f;
   --secondary: #383e45;
   --secondary-foreground: #f4f5f7;
@@ -143,9 +143,9 @@
   --accent: #4c535c;
   --accent-foreground: #f4f5f7;
   --brand-accent: #31b5a4;
-  --success: #4dca6f;
+  --success: #86efac; /* 5.5:1 on the dark card */
   --warning: #ffc075;
-  --destructive: #ff6574;
+  --destructive: #ffb3ba; /* 4.6:1 on the dark card */
   --info: #79acff;
   --chart-income: #16a34a;
   --chart-expense: #be123c;

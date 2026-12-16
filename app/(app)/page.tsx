@@ -179,7 +179,7 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Record<string
         ))}
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
         <Card title="Cash flow" subtitle="Income vs expenses per month">
           <Legend items={[{ label: "Income", colour: "var(--chart-income)" }, { label: "Expenses", colour: "var(--chart-expense)" }]} />
           <ColumnChart
@@ -237,7 +237,7 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Record<string
         </Card>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
         <Card
           title="Recent transactions"
           subtitle="Your latest activity"

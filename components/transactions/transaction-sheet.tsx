@@ -194,7 +194,7 @@ export function TransactionSheet({
           </p>
 
           {error && (
-            <p role="alert" className="rounded-md bg-destructive/10 p-3 text-destructive">
+            <p role="alert" className="rounded-md border border-destructive p-3 text-destructive">
               {error}
             </p>
           )}

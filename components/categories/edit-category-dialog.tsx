@@ -136,7 +136,7 @@ export function EditCategoryDialog({ category: c, closeHref }: { category: Edita
                 className="h-11 pl-11 font-mono"
               />
             </div>
-            <p id="cat-budget-hint" className={cn("rounded-md p-3", budgetInvalid ? "bg-destructive/10 text-destructive" : "bg-surface")}>
+            <p id="cat-budget-hint" className={cn("rounded-md p-3", budgetInvalid ? "border border-destructive text-destructive" : "bg-surface")}>
               {budgetInvalid ? "Enter an amount like 600 or 600.00, or leave it empty for no budget." : hint}
             </p>
           </div>
@@ -162,7 +162,7 @@ export function EditCategoryDialog({ category: c, closeHref }: { category: Edita
           </div>
 
           {error && (
-            <p role="alert" className="rounded-md bg-destructive/10 p-3 text-destructive">
+            <p role="alert" className="rounded-md border border-destructive p-3 text-destructive">
               {error}
             </p>
           )}

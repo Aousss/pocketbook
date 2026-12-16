@@ -232,7 +232,7 @@ export function ImportWizard() {
           </div>
         )}
         {fileError && (
-          <p role="alert" className="rounded-md bg-destructive/10 p-3 text-destructive">
+          <p role="alert" className="rounded-md border border-destructive p-3 text-destructive">
             {fileError}
           </p>
         )}
@@ -244,7 +244,7 @@ export function ImportWizard() {
           subtitle="We matched these automatically. Change any that look wrong."
         >
           {missing.length > 0 && (
-            <div role="alert" className="flex gap-3 rounded-lg border border-destructive/40 bg-destructive/10 p-4">
+            <div role="alert" className="flex gap-3 rounded-lg border border-destructive p-4">
               <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" strokeWidth={1.5} aria-hidden />
               <div>
                 <p className="font-bold">
@@ -352,7 +352,7 @@ export function ImportWizard() {
           )}
 
           {importError && (
-            <p role="alert" className="rounded-md bg-destructive/10 p-3 text-destructive">
+            <p role="alert" className="rounded-md border border-destructive p-3 text-destructive">
               {importError}
             </p>
           )}

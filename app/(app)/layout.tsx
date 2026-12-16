@@ -5,7 +5,7 @@ import { LastImport } from "@/components/last-import";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface md:flex-row">
       <Sidebar
         status={
           <Suspense fallback={<div className="h-12 animate-pulse rounded-md bg-background" aria-hidden />}>
@@ -19,7 +19,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </Suspense>
         }
       />
-      <main className="flex min-w-0 flex-1 flex-col gap-6 p-8">{children}</main>
+      <main className="flex min-w-0 flex-1 flex-col gap-6 p-4 pb-24 md:p-8">{children}</main>
     </div>
   );
 }
