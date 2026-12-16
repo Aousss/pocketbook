@@ -20,7 +20,7 @@ const navItems = [
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
-export function Sidebar() {
+export function Sidebar({ footer }: { footer: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
@@ -60,6 +60,8 @@ export function Sidebar() {
           Your data shows up here after your first import
         </p>
       </div>
+
+      {footer}
     </aside>
   );
 }

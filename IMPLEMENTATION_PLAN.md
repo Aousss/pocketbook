@@ -41,7 +41,7 @@ Goal: learn React and full-stack TypeScript (the developer already knows Laravel
 | Validation | **Zod** | Validate every input on the server (like Laravel Form Requests) |
 | Database | **Neon Postgres** (free tier, Singapore region) | Real SQL: `GROUP BY` for monthly/weekly/category totals, unique index for duplicates |
 | ORM + migrations | **Drizzle ORM + drizzle-kit** | Typed SQL-like queries, migration files |
-| DB driver | `@neondatabase/serverless` | Built for serverless functions on Vercel |
+| DB driver | `pg` (node-postgres) + `attachDatabasePool` | Same driver for local Postgres (Laragon) and Neon; supports real transactions |
 | Auth | **Better Auth** (email + password) | Self-hosted in the app, stores users in the same Postgres |
 | Styling | **Tailwind CSS v4** + CSS variables | Map Theme variables 1:1 to CSS vars; dark mode via `class="dark"` |
 | UI primitives | **shadcn/ui** (Radix) | Accessible dialog, sheet (drawer), select, switch, toggle group, table |
