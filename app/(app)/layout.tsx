@@ -1,11 +1,17 @@
 import { Suspense } from "react";
 import { Sidebar } from "@/components/sidebar";
 import { UserMenu, UserMenuSkeleton } from "@/components/user-menu";
+import { LastImport } from "@/components/last-import";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-surface">
       <Sidebar
+        status={
+          <Suspense fallback={<div className="h-12 animate-pulse rounded-md bg-background" aria-hidden />}>
+            <LastImport />
+          </Suspense>
+        }
         footer={
           // The session is per-request, so it streams in after the static shell.
           <Suspense fallback={<UserMenuSkeleton />}>
